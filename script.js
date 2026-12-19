@@ -233,7 +233,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const orientation=$("orientationSelect").value;
     tag.textContent=`@page{size:${size} ${orientation};margin:0}`;
   }
-  window.addEventListener("beforeprint",()=>{applyPrintPage();updateCV()});
+  window.addEventListener("beforeprint",()=>{
+    // The exported document is always standardized to A4 portrait.
+    if($("pageSizeSelect")) $("pageSizeSelect").value="a4";
+    if($("orientationSelect")) $("orientationSelect").value="portrait";
+    applyPrintPage();
+    updateCV();
+  });
 
   loadSettings();applyDesign(false);applyPrintPage();
   try{const saved=localStorage.getItem(STORAGE_KEY);if(saved)fillData(JSON.parse(saved));else updateCV()}catch(e){updateCV();console.warn(e)}

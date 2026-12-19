@@ -85,11 +85,7 @@ textarea{resize:vertical;min-height:70px}.photo-row{display:flex;align-items:cen
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px;z-index:200}.modal.hidden{display:none}.modal-box{background:#fff;color:#172033;border-radius:12px;max-width:430px;width:100%;padding:24px;position:relative;box-shadow:0 15px 50px rgba(0,0,0,.3)}.modal-close{position:absolute;right:12px;top:8px;border:0;background:none;font-size:28px;cursor:pointer}.payment-amount{font-size:25px;font-weight:800;text-align:center;margin:18px 0}.payment-link-btn,.modal-box .full{width:100%;margin-top:8px}.payment-note{font-size:11px;line-height:1.45;color:#64748b;margin-top:14px}
 @media(max-width:950px){.app{grid-template-columns:1fr}.preview-area{overflow:auto}.cv{margin:0 auto}.app-header{position:static}}
 @media(max-width:600px){.grid,.design-grid{grid-template-columns:1fr}.app-header{flex-direction:column;align-items:stretch}.toolbar{justify-content:stretch}.toolbar .btn{flex:1}.cv{transform-origin:top left}.preview-area{padding-bottom:20px}}
-@page{size:A4 portrait;margin:0}
-@media print{.cv{min-height:auto}}
-@media print{
-  body{background:#fff!important}.app-header,.editor,.preview-toolbar,.toast,.modal{display:none!important}.app{display:block;margin:0;padding:0}.preview-area{overflow:visible}.cv{width:210mm;min-height:297mm;margin:0;box-shadow:none;padding:17mm 17mm 18mm}
-}
+
 .payment-status-box{background:#f8fafc;border:1px solid #dbe2ea;border-radius:8px;padding:10px;font-size:12px;line-height:1.6;margin:10px 0}body.dark .payment-status-box{background:#0f172a;border-color:#334155}
 .payment-status-box div+div{margin-top:3px}
 .payment-result-page{min-height:100vh;display:grid;place-items:center;background:#eef2f7;padding:20px}.payment-result{width:min(520px,100%)}.result-card{background:#fff;border:1px solid #dbe2ea;border-radius:14px;padding:30px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.08)}.result-icon{font-size:52px;font-weight:800;margin-bottom:8px}.result-card h1{margin:0 0 10px}.result-card p{color:#64748b;line-height:1.6}.result-card .btn{margin-top:16px;width:100%}body.dark.payment-result-page{background:#0b1120}.dark .result-card{background:#111827;color:#e5e7eb;border-color:#334155}
@@ -124,3 +120,49 @@ body.dark .template-card{background:#111c2e;color:#e2e8f0;border-color:#334155}
 .desu-cv-footer a:hover{text-decoration:underline}
 body.dark .desu-cv-footer{color:#94a3b8;border-color:#475569}
 @media print{.desu-cv-footer{color:#64748b!important;border-color:#cbd5e1!important}.desu-cv-footer a{text-decoration:none!important}}
+
+
+/* Reliable A4 printing: print only the CV, never the app controls. */
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  html, body { width: 210mm !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .app-header, .editor, .preview-toolbar, .toast, .modal, .nav-tool,
+  .settings-overlay, .templates-drawer, .settings-drawer { display: none !important; }
+  .app { display: block !important; width: 210mm !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  .preview-area { display: block !important; width: 210mm !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
+  #cv.cv {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: var(--cv-page-margin, 15mm) !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #172033 !important;
+    position: relative !important;
+    break-after: auto !important;
+    break-inside: auto !important;
+    -webkit-box-decoration-break: clone !important;
+    box-decoration-break: clone !important;
+  }
+  #cv.cv::after {
+    display: block !important;
+    position: absolute !important;
+    inset: 7mm !important;
+    border: 1px solid rgba(100,116,139,.25) !important;
+    pointer-events: none !important;
+    -webkit-box-decoration-break: clone !important;
+    box-decoration-break: clone !important;
+  }
+  #cv .cv-header, #cv .cv-section, #cv .cv-entry, #cv .desu-cv-footer {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  #cv .cv-section { break-inside: auto; }
+  #cv .cv-entry { break-inside: avoid; page-break-inside: avoid; }
+  #cv .desu-cv-footer { margin-top: 12mm !important; }
+}
