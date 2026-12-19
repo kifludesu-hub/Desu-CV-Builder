@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>DESU CV Builder Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <link id="googleFontLink" rel="stylesheet" href="">
+</head>
+<body><button id="templatesBtn" type="button" class="nav-tool">▦ Templates</button><button id="settingsBtn" type="button" class="nav-tool">⚙ Settings</button>
+  <header class="app-header">
+    <div>
+      <h1>DESU CV Builder Pro</h1>
+      <p>Build, customize, save and print a professional CV.</p>
+    </div>
+    <div class="toolbar">
+      <button id="saveBtn" class="btn primary">Save</button>
+      <button id="loadBtn" class="btn">Load</button>
+      <button id="clearBtn" class="btn danger">Clear</button>
+      <button id="printBtn" class="btn success">Print / PDF</button>
+    </div>
+  </header>
+
+  <main class="app">
+    <aside class="editor">
+      <div id="templatesOverlay" class="settings-overlay hidden"><aside class="settings-drawer templates-drawer"><div class="settings-drawer-head"><div><span class="eyebrow">DESU CV BUILDER</span><h2>CV Templates</h2></div><button id="closeTemplatesBtn" type="button" class="icon-btn">×</button></div><div class="template-grid"><button class="template-card" data-template="classic"><span class="template-preview t-classic"><b>Classic</b></span><strong>Classic</strong><small>Traditional</small></button><button class="template-card" data-template="modern"><span class="template-preview t-modern"><b>Modern</b></span><strong>Modern</strong><small>Contemporary</small></button><button class="template-card" data-template="minimal"><span class="template-preview t-minimal"><b>Minimal</b></span><strong>Minimal</strong><small>Clean & spacious</small></button><button class="template-card" data-template="elegant"><span class="template-preview t-elegant"><b>Elegant</b></span><strong>Elegant</strong><small>Refined</small></button><button class="template-card" data-template="creative"><span class="template-preview t-creative"><b>Creative</b></span><strong>Creative</strong><small>Expressive</small></button><button class="template-card" data-template="executive"><span class="template-preview t-executive"><b>Executive</b></span><strong>Executive</strong><small>Leadership</small></button><button class="template-card" data-template="academic"><span class="template-preview t-academic"><b>Academic</b></span><strong>Academic</strong><small>Research</small></button><button class="template-card" data-template="corporate"><span class="template-preview t-corporate"><b>Corporate</b></span><strong>Corporate</strong><small>Business</small></button><button class="template-card" data-template="tech"><span class="template-preview t-tech"><b>Tech</b></span><strong>Tech</strong><small>Developer</small></button><button class="template-card" data-template="monochrome"><span class="template-preview t-monochrome"><b>Monochrome</b></span><strong>Monochrome</strong><small>Black & white</small></button><button class="template-card" data-template="ocean"><span class="template-preview t-ocean"><b>Ocean</b></span><strong>Ocean</strong><small>Fresh blue</small></button><button class="template-card" data-template="forest"><span class="template-preview t-forest"><b>Forest</b></span><strong>Forest</strong><small>Natural green</small></button><button class="template-card" data-template="burgundy"><span class="template-preview t-burgundy"><b>Burgundy</b></span><strong>Burgundy</strong><small>Luxury</small></button><button class="template-card" data-template="royal"><span class="template-preview t-royal"><b>Royal</b></span><strong>Royal</strong><small>Confident</small></button><button class="template-card" data-template="slate"><span class="template-preview t-slate"><b>Slate</b></span><strong>Slate</strong><small>Neutral</small></button><button class="template-card" data-template="sunrise"><span class="template-preview t-sunrise"><b>Sunrise</b></span><strong>Sunrise</strong><small>Warm</small></button><button class="template-card" data-template="teal"><span class="template-preview t-teal"><b>Teal</b></span><strong>Teal</strong><small>Modern teal</small></button><button class="template-card" data-template="lavender"><span class="template-preview t-lavender"><b>Lavender</b></span><strong>Lavender</strong><small>Soft</small></button><button class="template-card" data-template="charcoal"><span class="template-preview t-charcoal"><b>Charcoal</b></span><strong>Charcoal</strong><small>Premium dark</small></button><button class="template-card" data-template="clean"><span class="template-preview t-clean"><b>Clean</b></span><strong>Clean</strong><small>Professional</small></button><button class="template-card" data-template="compact"><span class="template-preview t-compact"><b>Compact</b></span><strong>Compact</strong><small>Dense</small></button><button class="template-card" data-template="bold"><span class="template-preview t-bold"><b>Bold</b></span><strong>Bold</strong><small>Strong</small></button><button class="template-card" data-template="editorial"><span class="template-preview t-editorial"><b>Editorial</b></span><strong>Editorial</strong><small>Magazine</small></button><button class="template-card" data-template="emerald"><span class="template-preview t-emerald"><b>Emerald</b></span><strong>Emerald</strong><small>Premium green</small></button></div></aside></div><div id="settingsOverlay" class="settings-overlay hidden">
+<aside class="settings-drawer">
+<div class="settings-drawer-head"><div><span class="eyebrow">DESU CV BUILDER</span><h2>Design Settings</h2></div><button id="closeSettingsBtn" type="button" class="icon-btn">×</button></div>
+<div class="settings-drawer-body"><section class="settings-card"><h2>⚙️ CV & Page Settings</h2>
+        <p class="help">All visual and printable page controls are here. Changes apply instantly to the live preview and printing.</p>
+
+        <h3 class="settings-subtitle">Design</h3>
+        <div class="grid">
+          <label>CV Theme
+            <select id="themeSelect">
+              <option value="classic">Classic</option>
+              <option value="modern">Modern</option>
+              <option value="minimal">Minimal</option>
+              <option value="elegant">Elegant</option>
+              <option value="creative">Creative</option>
+              <option value="executive">Executive</option>
+              <option value="academic">Academic</option>
+              <option value="corporate">Corporate</option>
+              <option value="tech">Tech</option>
+              <option value="monochrome">Monochrome</option>
+              <option value="ocean">Ocean</option>
+              <option value="forest">Forest</option>
+              <option value="burgundy">Burgundy</option>
+              <option value="royal">Royal</option>
+              <option value="slate">Slate</option>
+              <option value="sunrise">Sunrise</option>
+              <option value="teal">Teal</option>
+              <option value="lavender">Lavender</option>
+              <option value="charcoal">Charcoal</option>
+              <option value="clean">Clean</option>
+              <option value="compact">Compact</option>
+              <option value="bold">Bold</option>
+              <option value="editorial">Editorial</option>
+              <option value="emerald">Emerald</option>
+            </select>
+          </label>
+          <label>Font Family
+            <input id="fontSearch" type="search" placeholder="Search Google Font…" autocomplete="off">
+            <select id="fontSelect" size="7" aria-label="Google Font Family">
+              <option value="Roboto">Roboto</option>
+              <option value="Open Sans">Open Sans</option>
+              <option value="Lato">Lato</option>
+              <option value="Montserrat">Montserrat</option>
+              <option value="Poppins">Poppins</option>
+              <option value="Inter">Inter</option>
+              <option value="Nunito">Nunito</option>
+              <option value="Raleway">Raleway</option>
+              <option value="Merriweather">Merriweather</option>
+              <option value="Playfair Display">Playfair Display</option>
+              <option value="Oswald">Oswald</option>
+              <option value="Source Sans 3">Source Sans 3</option>
+              <option value="Roboto Slab">Roboto Slab</option>
+              <option value="Ubuntu">Ubuntu</option>
+              <option value="Rubik">Rubik</option>
+              <option value="Work Sans">Work Sans</option>
+              <option value="Noto Sans">Noto Sans</option>
+              <option value="Noto Serif">Noto Serif</option>
+              <option value="PT Sans">PT Sans</option>
+              <option value="PT Serif">PT Serif</option>
+              <option value="Libre Baskerville">Libre Baskerville</option>
+              <option value="Bebas Neue">Bebas Neue</option>
+              <option value="DM Sans">DM Sans</option>
+              <option value="Manrope">Manrope</option>
+              <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+              <option value="Fira Sans">Fira Sans</option>
+              <option value="Fira Code">Fira Code</option>
+              <option value="IBM Plex Sans">IBM Plex Sans</option>
+              <option value="IBM Plex Serif">IBM Plex Serif</option>
+              <option value="Cabin">Cabin</option>
+              <option value="Karla">Karla</option>
+              <option value="Quicksand">Quicksand</option>
+              <option value="Barlow">Barlow</option>
+              <option value="Barlow Condensed">Barlow Condensed</option>
+              <option value="Mulish">Mulish</option>
+              <option value="Heebo">Heebo</option>
+              <option value="Titillium Web">Titillium Web</option>
+              <option value="Josefin Sans">Josefin Sans</option>
+              <option value="Dosis">Dosis</option>
+              <option value="Archivo">Archivo</option>
+              <option value="Archivo Narrow">Archivo Narrow</option>
+              <option value="Public Sans">Public Sans</option>
+              <option value="Nunito Sans">Nunito Sans</option>
+              <option value="Source Serif 4">Source Serif 4</option>
+              <option value="Crimson Text">Crimson Text</option>
+              <option value="Cormorant Garamond">Cormorant Garamond</option>
+              <option value="Cormorant">Cormorant</option>
+              <option value="Libre Franklin">Libre Franklin</option>
+              <option value="Inconsolata">Inconsolata</option>
+              <option value="JetBrains Mono">JetBrains Mono</option>
+              <option value="Space Grotesk">Space Grotesk</option>
+              <option value="Space Mono">Space Mono</option>
+              <option value="Sora">Sora</option>
+              <option value="Outfit">Outfit</option>
+              <option value="Urbanist">Urbanist</option>
+              <option value="Lexend">Lexend</option>
+              <option value="DM Serif Display">DM Serif Display</option>
+              <option value="DM Serif Text">DM Serif Text</option>
+              <option value="Bitter">Bitter</option>
+              <option value="Lora">Lora</option>
+              <option value="Merriweather Sans">Merriweather Sans</option>
+              <option value="Arvo">Arvo</option>
+              <option value="Cardo">Cardo</option>
+              <option value="EB Garamond">EB Garamond</option>
+              <option value="Spectral">Spectral</option>
+              <option value="Vollkorn">Vollkorn</option>
+              <option value="Zilla Slab">Zilla Slab</option>
+              <option value="Roboto Condensed">Roboto Condensed</option>
+              <option value="Roboto Mono">Roboto Mono</option>
+              <option value="Source Code Pro">Source Code Pro</option>
+              <option value="Red Hat Display">Red Hat Display</option>
+              <option value="Red Hat Text">Red Hat Text</option>
+              <option value="Exo 2">Exo 2</option>
+              <option value="Exo">Exo</option>
+              <option value="Orbitron">Orbitron</option>
+              <option value="Rajdhani">Rajdhani</option>
+              <option value="Chakra Petch">Chakra Petch</option>
+              <option value="Electrolize">Electrolize</option>
+              <option value="Audiowide">Audiowide</option>
+              <option value="Cinzel">Cinzel</option>
+              <option value="Cinzel Decorative">Cinzel Decorative</option>
+              <option value="Abril Fatface">Abril Fatface</option>
+              <option value="Bodoni Moda">Bodoni Moda</option>
+              <option value="Bree Serif">Bree Serif</option>
+              <option value="Pacifico">Pacifico</option>
+              <option value="Dancing Script">Dancing Script</option>
+              <option value="Great Vibes">Great Vibes</option>
+              <option value="Lobster">Lobster</option>
+              <option value="Caveat">Caveat</option>
+              <option value="Satisfy">Satisfy</option>
+              <option value="Kalam">Kalam</option>
+              <option value="Permanent Marker">Permanent Marker</option>
+              <option value="Comfortaa">Comfortaa</option>
+              <option value="Fredoka">Fredoka</option>
+              <option value="Baloo 2">Baloo 2</option>
+              <option value="Righteous">Righteous</option>
+              <option value="Alfa Slab One">Alfa Slab One</option>
+              <option value="Anton">Anton</option>
+              <option value="Archivo Black">Archivo Black</option>
+              <option value="Black Han Sans">Black Han Sans</option>
+              <option value="League Spartan">League Spartan</option>
+              <option value="League Gothic">League Gothic</option>
+              <option value="Barlow Semi Condensed">Barlow Semi Condensed</option>
+              <option value="Signika">Signika</option>
+              <option value="Maven Pro">Maven Pro</option>
+              <option value="Questrial">Questrial</option>
+              <option value="Josefin Slab">Josefin Slab</option>
+              <option value="Old Standard TT">Old Standard TT</option>
+              <option value="Playfair Display SC">Playfair Display SC</option>
+              <option value="Prata">Prata</option>
+              <option value="Tenor Sans">Tenor Sans</option>
+              <option value="Varela Round">Varela Round</option>
+              <option value="Varela">Varela</option>
+              <option value="Assistant">Assistant</option>
+              <option value="Asap">Asap</option>
+              <option value="Asap Condensed">Asap Condensed</option>
+              <option value="Catamaran">Catamaran</option>
+              <option value="Mada">Mada</option>
+              <option value="Tajawal">Tajawal</option>
+              <option value="Cairo">Cairo</option>
+              <option value="Amiri">Amiri</option>
+              <option value="Noto Kufi Arabic">Noto Kufi Arabic</option>
+              <option value="Noto Sans Arabic">Noto Sans Arabic</option>
+              <option value="Noto Sans Ethiopic">Noto Sans Ethiopic</option>
+              <option value="Noto Serif Ethiopic">Noto Serif Ethiopic</option>
+              <option value="Abyssinica SIL">Abyssinica SIL</option>
+              <option value="Noto Sans Hebrew">Noto Sans Hebrew</option>
+              <option value="Noto Sans Devanagari">Noto Sans Devanagari</option>
+              <option value="Noto Sans Bengali">Noto Sans Bengali</option>
+              <option value="Noto Sans Thai">Noto Sans Thai</option>
+              <option value="Noto Sans JP">Noto Sans JP</option>
+              <option value="Noto Sans KR">Noto Sans KR</option>
+              <option value="Noto Sans SC">Noto Sans SC</option>
+              <option value="Noto Sans TC">Noto Sans TC</option>
+            </select>
+            <small class="setting-note">Includes a large Google Fonts catalog. You can also type any Google Font name in the search box.</small>
+          </label>
+          <label>Font Weight
+            <select id="fontWeightSelect">
+              <option value="300">300 — Light</option><option value="400" selected>400 — Regular</option>
+              <option value="500">500 — Medium</option><option value="600">600 — Semi Bold</option>
+              <option value="700">700 — Bold</option><option value="800">800 — Extra Bold</option>
+            </select>
+          </label>
+          <label>Font Size
+            <select id="fontSizeSelect">
+              <option value="9">9 px</option><option value="10">10 px</option><option value="11" selected>11 px</option>
+              <option value="12">12 px</option><option value="13">13 px</option><option value="14">14 px</option>
+            </select>
+          </label>
+          <label>Line Height
+            <select id="lineHeightSelect">
+              <option value="1.2">1.2</option><option value="1.3">1.3</option><option value="1.4" selected>1.4</option>
+              <option value="1.5">1.5</option><option value="1.6">1.6</option><option value="1.8">1.8</option>
+            </select>
+          </label>
+          <label>Letter Spacing
+            <select id="letterSpacingSelect">
+              <option value="0">0 px</option><option value="0.2">0.2 px</option><option value="0.5" selected>0.5 px</option>
+              <option value="0.8">0.8 px</option><option value="1">1 px</option><option value="1.5">1.5 px</option>
+            </select>
+          </label>
+        </div>
+
+        <h3 class="settings-subtitle">Page Setup</h3>
+        <div class="grid">
+          <label>Paper Size
+            <select id="pageSizeSelect">
+              <option value="a4" selected>A4</option><option value="letter">US Letter</option><option value="legal">US Legal</option>
+            </select>
+          </label>
+          <label>Orientation
+            <select id="orientationSelect">
+              <option value="portrait" selected>Portrait</option><option value="landscape">Landscape</option>
+            </select>
+          </label>
+          <label>Page Margin
+            <select id="marginSelect">
+              <option value="8">8 mm</option><option value="10">10 mm</option><option value="12">12 mm</option>
+              <option value="15" selected>15 mm</option><option value="18">18 mm</option><option value="20">20 mm</option><option value="25">25 mm</option>
+            </select>
+          </label>
+          <label>Header Alignment
+            <select id="headerAlignSelect">
+              <option value="left" selected>Left</option><option value="center">Center</option>
+            </select>
+          </label>
+          <label>Photo Shape
+            <select id="photoShapeSelect">
+              <option value="circle" selected>Circle</option><option value="rounded">Rounded</option><option value="square">Square</option><option value="none">No Shape</option>
+            </select>
+          </label>
+          <label>Section Spacing
+            <select id="sectionSpacingSelect">
+              <option value="6">6 px</option><option value="8">8 px</option><option value="10" selected>10 px</option>
+              <option value="12">12 px</option><option value="15">15 px</option><option value="18">18 px</option>
+            </select>
+          </label>
+        </div>
+
+        <h3 class="settings-subtitle">Page Frame</h3>
+        <div class="grid">
+          <label>Border Color
+            <select id="borderSelect">
+              <option value="black">Black</option><option value="navy">Navy</option><option value="blue">Blue</option>
+              <option value="green">Green</option><option value="red">Red</option><option value="purple">Purple</option>
+              <option value="orange">Orange</option><option value="gold">Gold</option><option value="gray">Gray</option>
+              <option value="none">No Border</option>
+            </select>
+          </label>
+          <label>Border Style
+            <select id="borderStyleSelect">
+              <option value="solid">Solid</option><option value="double">Double</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option>
+            </select>
+          </label>
+          <label>Border Width
+            <select id="borderWidthSelect">
+              <option value="0">0 px</option><option value="1">1 px</option><option value="2" selected>2 px</option><option value="3">3 px</option><option value="4">4 px</option>
+            </select>
+          </label>
+          <label>Dark Mode
+            <button type="button" id="darkModeBtn" class="btn full">🌙 Toggle Dark Mode</button>
+          </label>
+        </div>
+
+        <div class="settings-actions">
+          <button type="button" id="resetDesignBtn" class="btn">Reset Design</button>
+          <span class="setting-note">Tip: Google Fonts are loaded only when selected, keeping the builder fast.</span>
+        </div></section></div>
+</aside></div>
+
+      <section class="card">
+        <h2>Personal Information</h2>
+        <div class="photo-row">
+          <img id="photoPreview" class="photo-preview" alt="Profile preview">
+          <div>
+            <input id="photoInput" type="file" accept="image/*">
+            <button id="removePhotoBtn" type="button" class="btn small">Remove Photo</button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <label>Full Name<input id="fullName" type="text" placeholder="Your full name"></label>
+          <label>Professional Title<input id="jobTitle" type="text" placeholder="Computer Science Student"></label>
+          <label>Email<input id="email" type="email" placeholder="you@example.com"></label>
+          <label>Phone<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 555 123 4567"></label>
+          <label>Location<input id="location" type="text" placeholder="Addis Ababa, Ethiopia"></label>
+          <label>Website / Portfolio<input id="website" type="text" placeholder="example.com"></label>
+          <label>LinkedIn<input id="linkedin" type="text" placeholder="linkedin.com/in/..."></label>
+          <label>GitHub<input id="github" type="text" placeholder="github.com/..."></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Summary / Objective</h2>
+        <textarea id="summary" rows="5" placeholder="Write a short professional summary..."></textarea>
+      </section>
+
+      <div id="dynamicSections"></div>
+
+      <section class="card">
+        <h2>Skills</h2>
+        <label>Technical Skills<textarea id="technicalSkills" rows="3" placeholder="JavaScript, HTML, CSS, Python..."></textarea></label>
+        <label>Soft Skills<textarea id="softSkills" rows="3" placeholder="Communication, teamwork, problem solving..."></textarea></label>
+      </section>
+
+      <section class="card">
+        <h2>Interests & Hobbies</h2>
+        <textarea id="interests" rows="3" placeholder="Technology, reading, football..."></textarea>
+      </section>
+    </aside>
+
+    <section class="preview-area">
+      <div class="preview-toolbar">
+        <strong>Live CV Preview</strong>
+        <span id="pageInfo">A4 • Portrait • Design settings apply to print</span>
+      </div>
+
+      <article id="cv" class="cv theme-classic font-arial border-black border-solid">
+        <header class="cv-header">
+          <div class="cv-photo-wrap"><img id="cvPhoto" alt="Profile photo"></div>
+          <div class="cv-identity">
+            <h1 id="previewName">YOUR NAME</h1>
+            <h2 id="previewJobTitle"></h2>
+            <div id="previewContact" class="contact"></div>
+          </div>
+        </header>
+
+        <div id="previewSummarySection" class="cv-section hidden"><h3>PROFILE</h3><div id="previewSummary"></div></div>
+        <div id="previewEducationSection" class="cv-section hidden"><h3>EDUCATION</h3><div id="previewEducation"></div></div>
+        <div id="previewExperienceSection" class="cv-section hidden"><h3>WORK EXPERIENCE</h3><div id="previewExperience"></div></div>
+        <div id="previewInternshipSection" class="cv-section hidden"><h3>INTERNSHIPS</h3><div id="previewInternship"></div></div>
+        <div id="previewProjectSection" class="cv-section hidden"><h3>PROJECTS</h3><div id="previewProject"></div></div>
+        <div id="previewSkillsSection" class="cv-section hidden"><h3>SKILLS</h3><div id="previewTechnical"></div><div id="previewSoft"></div></div>
+        <div id="previewCertificationSection" class="cv-section hidden"><h3>CERTIFICATIONS</h3><div id="previewCertification"></div></div>
+        <div id="previewTrainingSection" class="cv-section hidden"><h3>TRAINING</h3><div id="previewTraining"></div></div>
+        <div id="previewLanguageSection" class="cv-section hidden"><h3>LANGUAGES</h3><div id="previewLanguage"></div></div>
+        <div id="previewAwardSection" class="cv-section hidden"><h3>AWARDS & ACHIEVEMENTS</h3><div id="previewAward"></div></div>
+        <div id="previewVolunteerSection" class="cv-section hidden"><h3>VOLUNTEER EXPERIENCE</h3><div id="previewVolunteer"></div></div>
+        <div id="previewLeadershipSection" class="cv-section hidden"><h3>LEADERSHIP EXPERIENCE</h3><div id="previewLeadership"></div></div>
+        <div id="previewResearchSection" class="cv-section hidden"><h3>RESEARCH</h3><div id="previewResearch"></div></div>
+        <div id="previewPublicationSection" class="cv-section hidden"><h3>PUBLICATIONS</h3><div id="previewPublication"></div></div>
+        <div id="previewConferenceSection" class="cv-section hidden"><h3>CONFERENCES</h3><div id="previewConference"></div></div>
+        <div id="previewInterestsSection" class="cv-section hidden"><h3>INTERESTS & HOBBIES</h3><div id="previewInterests"></div></div>
+        <div id="previewReferenceSection" class="cv-section hidden"><h3>REFERENCES</h3><div id="previewReference"></div></div>
+        <div id="previewCustomSection" class="cv-section hidden"><div id="previewCustom"></div></div>
+
+        <footer class="desu-cv-footer">Created with <strong>DESU CV Builder</strong> · <a href="https://desu-cv-builder.vercel.app" target="_blank" rel="noopener">desu-cv-builder.vercel.app</a></footer>
+      </article>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
