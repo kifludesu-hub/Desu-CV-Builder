@@ -239,6 +239,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if($("orientationSelect")) $("orientationSelect").value="portrait";
     applyPrintPage();
     updateCV();
+    const cv = $("cv");
+    if (cv) cv.style.setProperty("--desu-print-border-color", getComputedStyle(cv).borderTopColor);
   });
 
   loadSettings();applyDesign(false);applyPrintPage();
